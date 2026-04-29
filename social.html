@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social Projects — Acqua Salon Co.</title>
+<meta name="description" content="Acqua Salon Co. social projects — BLO and community creativity in Guelph.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+
+/* ── RESET NAV for dark hero ── */
+.nav { background: transparent; box-shadow: none; }
+.nav.scrolled { background: rgba(10,10,8,.96); backdrop-filter: blur(16px); box-shadow: 0 1px 0 rgba(255,255,255,.06); }
+.nav .nav__link { filter: none; }
+
+/* ── HERO ── */
+.hero-new {
+  min-height: 100vh; position: relative;
+  display: flex; align-items: flex-end;
+  overflow: hidden;
+}
+.hero-new__bg {
+  position: absolute; inset: 0;
+  background-image: url('img_hero.jpg');
+  background-size: cover; background-position: center 35%;
+  animation: hzoom 14s ease-out forwards;
+  will-change: transform;
+}
+@keyframes hzoom { from{transform:scale(1.06)} to{transform:scale(1)} }
+.hero-new__overlay {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to top, rgba(0,0,0,.96) 0%, rgba(0,0,0,.4) 40%, rgba(0,0,0,.1) 70%, transparent 100%),
+    linear-gradient(to right, rgba(0,0,0,.12) 0%, transparent 55%);
+}
+.hero-new__content {
+  position: relative; z-index: 2;
+  padding: 0 6vw 5.5rem; width: 100%;
+}
+.hero-new__eyebrow {
+  display: inline-flex; align-items: center; gap: .8rem;
+  font-size: .58rem; letter-spacing: .38em; text-transform: uppercase;
+  color: rgba(255,255,255,.4); font-weight: 400;
+  margin-bottom: 1.2rem; animation: fu .7s .1s both;
+}
+.hero-new__eyebrow::before { content:''; width: 32px; height: 1px; background: var(--gold); opacity: .6; }
+.hero-new__title {
+  font-family: var(--font-serif);
+  font-size: clamp(5.5rem, 15vw, 13rem);
+  font-weight: 300; line-height: .88;
+  color: #fff; letter-spacing: -.02em;
+  margin-bottom: 1.4rem; animation: fu .9s .25s both;
+}
+.hero-new__title em { font-style: italic; color: var(--gold); font-weight: 300; }
+.hero-new__sub {
+  font-size: .66rem; letter-spacing: .3em; text-transform: uppercase;
+  color: rgba(255,255,255,.38); margin-bottom: 3rem;
+  animation: fu .7s .42s both;
+}
+.hero-new__ctas { display: flex; gap: 1rem; flex-wrap: wrap; animation: fu .7s .58s both; }
+.btn-h {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .95rem 2.4rem;
+  font-family: var(--font-sans); font-size: .64rem;
+  letter-spacing: .2em; text-transform: uppercase; font-weight: 500;
+  text-decoration: none; transition: all .3s; border: none; cursor: pointer;
+}
+.btn-h--gold { background: var(--gold); color: #fff; }
+.btn-h--gold:hover { background: #c9a05a; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(184,146,74,.35); }
+.btn-h--ghost { background: transparent; border: 1px solid rgba(255,255,255,.28); color: #fff; }
+.btn-h--ghost:hover { border-color: rgba(255,255,255,.7); transform: translateY(-2px); }
+.hero-new__scroll {
+  position: absolute; right: 5vw; bottom: 4.5rem; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: .5rem;
+  writing-mode: vertical-rl; font-size: .55rem; letter-spacing: .28em;
+  text-transform: uppercase; color: rgba(255,255,255,.28);
+  animation: fu .7s .9s both;
+}
+.hero-new__scroll::before {
+  content:''; width: 1px; height: 52px;
+  background: linear-gradient(to bottom, transparent, rgba(184,146,74,.5));
+}
+@keyframes fu { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── Marquee ── */
+.marquee-wrap { background: var(--gold); padding: .95rem 0; overflow: hidden; white-space: nowrap; }
+.marquee-track { display: inline-flex; animation: mq 24s linear infinite; }
+.marquee-item { display: inline-flex; align-items: center; gap: 1.8rem; padding: 0 2rem; font-size: .63rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 500; color: rgba(255,255,255,.82); }
+.marquee-item::after { content: '✦'; color: rgba(255,255,255,.45); font-size: .5rem; }
+@keyframes mq { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ── About / Story ── */
+.story {
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: 680px; background: #0b0b09;
+}
+.story__img { position: relative; overflow: hidden; }
+.story__img img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center;
+  display: block; filter: brightness(.72) contrast(1.08);
+  transition: transform .9s ease;
+}
+.story:hover .story__img img { transform: scale(1.04); }
+.story__img::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to right, transparent 50%, #0b0b09 100%);
+}
+.story__text {
+  padding: 7rem 5rem 7rem 3.5rem;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative;
+}
+.story__year {
+  position: absolute; top: 4rem; right: 4rem;
+  font-family: var(--font-serif); font-size: 7rem;
+  color: rgba(255,255,255,.03); line-height: 1; pointer-events: none;
+}
+.story__eyebrow { font-size: .6rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 1rem; }
+.story__title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 300; color: #fff; line-height: 1.12; margin-bottom: 1.75rem;
+}
+.story__title em { font-style: italic; }
+.story__body { color: rgba(255,255,255,.45); font-size: .9rem; line-height: 1.9; max-width: 46ch; }
+.story__body + .story__body { margin-top: .9em; }
+.story__cta {
+  display: inline-flex; align-items: center; gap: .6rem; margin-top: 2.5rem;
+  font-size: .62rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--gold); font-weight: 500; text-decoration: none; transition: gap .2s;
+}
+.story__cta::after { content: '→'; }
+.story__cta:hover { gap: 1rem; }
+
+/* ── Services List ── */
+.svc-list { background: var(--bg); padding: 7rem 0; }
+.svc-list__head {
+  max-width: var(--max-w); margin: 0 auto; padding: 0 5vw 4rem;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem;
+}
+.svc-list__title { font-family: var(--font-serif); font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 300; line-height: 1.05; }
+.svc-list__title em { font-style: italic; color: var(--text-mid); }
+.svc-list__note { font-size: .78rem; color: var(--text-light); max-width: 28ch; line-height: 1.7; text-align: right; }
+.svc-row {
+  display: grid; grid-template-columns: 64px 1fr auto;
+  align-items: center; gap: 2rem; padding: 1.6rem 5vw;
+  max-width: var(--max-w); margin: 0 auto;
+  border-top: 1px solid var(--border);
+  text-decoration: none; color: inherit;
+  position: relative; overflow: hidden; transition: background .2s;
+}
+.svc-row:last-child { border-bottom: 1px solid var(--border); }
+.svc-row::before { content:''; position:absolute; inset:0; background: var(--bg-alt); transform:scaleX(0); transform-origin:left; transition:transform .4s cubic-bezier(.16,1,.3,1); }
+.svc-row:hover::before { transform:scaleX(1); }
+.svc-row > * { position: relative; z-index: 1; }
+.svc-num { font-family: var(--font-serif); font-size: 1.5rem; color: var(--border); line-height: 1; transition: color .2s; }
+.svc-row:hover .svc-num { color: var(--gold); }
+.svc-name { font-family: var(--font-serif); font-size: clamp(1.2rem, 2.2vw, 1.8rem); font-weight: 400; line-height: 1.1; transition: color .2s; }
+.svc-row:hover .svc-name { color: var(--gold); }
+.svc-desc { font-size: .76rem; color: var(--text-light); margin-top: .2rem; line-height: 1.5; }
+.svc-arrow { font-size: 1.2rem; color: var(--border); transition: transform .3s, color .2s; }
+.svc-row:hover .svc-arrow { transform: translateX(7px); color: var(--gold); }
+
+/* ── Stats ── */
+.stats { background: #080807; display: grid; grid-template-columns: repeat(4,1fr); }
+.stat-item { padding: 3.5rem 2rem; text-align: center; border-right: 1px solid rgba(255,255,255,.05); }
+.stat-item:last-child { border-right: none; }
+.stat-num { font-family: var(--font-serif); font-size: clamp(2.8rem, 4.5vw, 4rem); color: var(--gold); display: block; line-height: 1; font-weight: 300; }
+.stat-lbl { font-size: .58rem; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.28); margin-top: .6rem; display: block; }
+
+/* ── Team Filmstrip ── */
+.film-section { background: var(--bg); padding: 7rem 0 0; overflow: hidden; }
+.film-head { max-width: var(--max-w); margin: 0 auto; padding: 0 5vw 2.5rem; display: flex; align-items: flex-end; justify-content: space-between; }
+.film-head h2 { font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 300; }
+.film-head h2 em { font-style: italic; }
+.film-head a { font-size: .63rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: .4rem; transition: gap .2s; }
+.film-head a::after { content: '→'; }
+.film-head a:hover { gap: .8rem; }
+.filmstrip { display: flex; gap: 3px; cursor: grab; animation: fscroll 45s linear infinite; width: max-content; }
+.filmstrip:hover { animation-play-state: paused; cursor: default; }
+.filmstrip:active { cursor: grabbing; }
+.film-cell { width: 220px; flex-shrink: 0; position: relative; overflow: hidden; }
+.film-cell img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; filter: grayscale(25%) brightness(.88); transition: filter .5s, transform .5s; }
+.film-cell:hover img { filter: grayscale(0%) brightness(1); transform: scale(1.04); }
+.film-cell__info { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,.82) 0%, transparent 100%); padding: 1.75rem .9rem .9rem; opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .3s; }
+.film-cell:hover .film-cell__info { opacity: 1; transform: translateY(0); }
+.film-cell__name { font-family: var(--font-serif); font-size: .95rem; color: #fff; }
+.film-cell__role { font-size: .57rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-top: .2rem; }
+@keyframes fscroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ── Reviews ── */
+.reviews-premium { background: #0a0a08; }
+.rp-inner { display: grid; grid-template-columns: 260px 1fr; min-height: 500px; border-bottom: 1px solid rgba(255,255,255,.05); }
+.rp-badge { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:4rem 2rem; border-right:1px solid rgba(255,255,255,.05); text-align:center; gap:.5rem; position:relative; }
+.rp-badge::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at center,rgba(184,146,74,.07) 0%,transparent 70%); pointer-events:none; }
+.rp-score { font-family:var(--font-serif); font-size:6rem; color:var(--gold); line-height:1; font-weight:300; }
+.rp-stars { color:#f4b942; font-size:1rem; letter-spacing:.1em; }
+.rp-count { font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.28); font-weight:500; margin-top:.2rem; }
+.rp-glink { display:inline-flex; align-items:center; gap:.45rem; margin-top:1.25rem; padding:.55rem 1.2rem; border:1px solid rgba(255,255,255,.1); font-size:.6rem; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.3); text-decoration:none; transition:all .2s; }
+.rp-glink:hover { border-color:var(--gold); color:var(--gold); }
+.rp-carousel { display:flex; flex-direction:column; padding:4rem 4rem 3rem; }
+.rp-slides { flex:1; position:relative; min-height:280px; }
+.rp-slide { position:absolute; inset:0; opacity:0; pointer-events:none; transition:opacity .5s ease; display:flex; flex-direction:column; justify-content:center; }
+.rp-slide.active { opacity:1; pointer-events:auto; }
+.rp-qmark { font-family:var(--font-serif); font-size:5rem; color:rgba(184,146,74,.2); line-height:.7; margin-bottom:.8rem; }
+.rp-text { font-family:var(--font-serif); font-size:clamp(1.1rem,1.8vw,1.5rem); color:rgba(255,255,255,.88); font-style:italic; font-weight:300; line-height:1.6; max-width:60ch; margin-bottom:1.75rem; }
+.rp-author { display:flex; align-items:center; gap:.9rem; }
+.rp-avatar { width:44px; height:44px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-family:var(--font-serif); font-size:1rem; color:#fff; }
+.rp-name { font-size:.88rem; font-weight:500; color:#fff; }
+.rp-loc { font-size:.68rem; color:rgba(255,255,255,.28); margin-top:.15rem; letter-spacing:.07em; }
+.rp-auth-stars { color:#f4b942; font-size:.8rem; margin-left:auto; }
+.rp-controls { display:flex; align-items:center; gap:.85rem; margin-top:2rem; }
+.rp-arrow { width:36px; height:36px; border:1px solid rgba(255,255,255,.14); background:none; color:rgba(255,255,255,.35); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:.95rem; transition:all .2s; flex-shrink:0; }
+.rp-arrow:hover { border-color:var(--gold); color:var(--gold); background:rgba(184,146,74,.08); }
+.rp-dots { display:flex; gap:.45rem; flex:1; }
+.rp-dot { width:5px; height:5px; border-radius:50%; background:rgba(255,255,255,.18); border:none; cursor:pointer; padding:0; transition:background .3s,transform .3s; }
+.rp-dot.active { background:var(--gold); transform:scale(1.5); }
+.rp-ticker-wrap { background:rgba(255,255,255,.025); border-top:1px solid rgba(255,255,255,.05); padding:.85rem 0; overflow:hidden; white-space:nowrap; }
+.rp-ticker { display:inline-flex; animation:rptick 32s linear infinite; }
+.rp-ticker-wrap:hover .rp-ticker { animation-play-state:paused; }
+.rp-tick-item { display:inline-flex; align-items:center; gap:2.5rem; padding:0 3rem; font-size:.7rem; letter-spacing:.1em; color:rgba(255,255,255,.32); font-style:italic; }
+.rp-tick-item::after { content:'✦'; color:rgba(184,146,74,.35); font-style:normal; }
+@keyframes rptick { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ── Instagram Carousel ── */
+.ig-section { background: var(--bg); padding: 7rem 0 0; }
+.ig-head { max-width: var(--max-w); margin: 0 auto; padding: 0 5vw 3rem; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+.ig-head__left {}
+.ig-eyebrow { font-size: .58rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); font-weight: 500; display: block; margin-bottom: .7rem; }
+.ig-handle { font-family: var(--font-serif); font-size: clamp(1.8rem, 3.5vw, 3rem); font-weight: 300; color: var(--text); }
+.ig-sub { font-size: .8rem; color: var(--text-light); margin-top: .35rem; }
+.ig-follow {
+  display: inline-flex; align-items: center; gap: .55rem;
+  padding: .82rem 1.8rem;
+  background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+  color: #fff; font-size: .63rem; letter-spacing: .18em;
+  text-transform: uppercase; font-weight: 500; text-decoration: none;
+  transition: opacity .2s, transform .2s; flex-shrink: 0;
+}
+.ig-follow:hover { opacity: .88; transform: translateY(-2px); }
+
+/* Carousel track */
+.ig-wrap { overflow: hidden; position: relative; }
+.ig-track {
+  display: flex; gap: 4px;
+  transition: transform .5s cubic-bezier(.16,1,.3,1);
+  will-change: transform;
+}
+.ig-slide {
+  flex: 0 0 calc(33.333% - 3px);
+  position: relative; aspect-ratio: 9/16;
+  overflow: hidden; cursor: pointer;
+  background: #1a1a18;
+}
+.ig-slide img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .6s ease, filter .5s;
+  filter: brightness(.9);
+}
+.ig-slide:hover img { transform: scale(1.05); filter: brightness(1.05); }
+.ig-slide__overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.88) 0%, rgba(0,0,0,.1) 45%, transparent 70%);
+  opacity: 0; transition: opacity .35s;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
+  padding: 1.5rem;
+}
+.ig-slide:hover .ig-slide__overlay { opacity: 1; }
+.ig-slide__play {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.ig-slide__play-btn {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: rgba(255,255,255,.18); backdrop-filter: blur(4px);
+  border: 1.5px solid rgba(255,255,255,.4);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 1.1rem; transition: all .3s;
+}
+.ig-slide:hover .ig-slide__play-btn { background: rgba(255,255,255,.3); transform: scale(1.1); }
+.ig-slide__type { position: absolute; top: .75rem; right: .75rem; font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; background: rgba(0,0,0,.5); color: #fff; padding: .25rem .6rem; backdrop-filter: blur(4px); }
+.ig-slide__cta { font-size: .6rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.7); display: flex; align-items: center; gap: .4rem; }
+.ig-slide__cta svg { flex-shrink: 0; }
+
+/* Carousel controls */
+.ig-controls { max-width: var(--max-w); margin: 0 auto; padding: 1.75rem 5vw; display: flex; align-items: center; justify-content: space-between; }
+.ig-ctrl-left { display: flex; align-items: center; gap: .5rem; }
+.ig-ctrl-dots { display: flex; gap: .4rem; }
+.ig-ctrl-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--border); border: none; cursor: pointer; padding: 0; transition: background .3s, transform .3s; }
+.ig-ctrl-dot.active { background: var(--gold); transform: scale(1.5); }
+.ig-ctrl-arrows { display: flex; gap: .4rem; }
+.ig-ctrl-arr { width: 40px; height: 40px; border: 1px solid var(--border); background: none; color: var(--text-light); cursor: pointer; font-size: .9rem; display: flex; align-items: center; justify-content: center; transition: all .2s; }
+.ig-ctrl-arr:hover { border-color: var(--gold); color: var(--gold); background: var(--bg-alt); }
+
+/* ── Instagram Lightbox ── */
+.ig-lightbox {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem;
+  opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+.ig-lightbox.open { opacity: 1; pointer-events: auto; }
+.ig-lightbox__backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.9); }
+.ig-lightbox__box {
+  position: relative; z-index: 1;
+  width: min(420px, 96vw);
+  background: #000; overflow: hidden;
+}
+.ig-lightbox__close {
+  position: absolute; top: .5rem; right: .5rem; z-index: 2;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(255,255,255,.15); border: none; color: #fff; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; font-size: 1rem; line-height: 1;
+  transition: background .2s;
+}
+.ig-lightbox__close:hover { background: rgba(255,255,255,.3); }
+.ig-lightbox__frame { display: block; width: 100%; border: none; aspect-ratio: 9/16; }
+
+/* ── Location Section ── */
+.loc-section { padding: 7rem 0; background: var(--bg); }
+
+/* ── Book CTA ── */
+.book-cta { position: relative; overflow: hidden; min-height: 55vh; display: flex; align-items: center; justify-content: center; text-align: center; }
+.book-cta__bg { position: absolute; inset: 0; background-image: url('img_hero.jpg'); background-size: cover; background-position: center 60%; filter: brightness(.25) saturate(.7); transform: scale(1.05); }
+.book-cta__glow { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(184,146,74,.08) 0%, rgba(0,0,0,.6) 100%); }
+.book-cta__body { position: relative; z-index: 2; padding: 2rem; }
+.book-cta__eyebrow { font-size: .6rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 1.2rem; }
+.book-cta h2 { font-family: var(--font-serif); font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 300; color: #fff; line-height: 1.05; letter-spacing: -.01em; margin-bottom: 2.5rem; }
+.book-cta h2 em { font-style: italic; color: var(--gold); }
+.book-cta__btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* ── Responsive ── */
+@media(max-width:900px){
+  .story { grid-template-columns: 1fr; }
+  .story__img { min-height: 56vw; }
+  .story__img::after { background: linear-gradient(to bottom, transparent 55%, #0b0b09 100%); }
+  .story__text { padding: 3.5rem 2rem; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat-item:nth-child(2){ border-right:none; }
+  .svc-list__head { flex-direction:column; }
+  .svc-list__note { text-align:left; }
+  .ig-slide { flex: 0 0 calc(50% - 2px); }
+  .rp-inner { grid-template-columns: 1fr; }
+  .rp-badge { border-right:none; border-bottom:1px solid rgba(255,255,255,.05); flex-direction:row; padding:2rem; gap:2rem; text-align:left; }
+  .rp-carousel { padding: 2.5rem 1.5rem 2rem; }
+}
+@media(max-width:600px){
+  .hero-new__title { font-size: clamp(4rem, 18vw, 6.5rem); }
+  .hero-new__content { padding: 0 5vw 5rem; }
+  .svc-row { grid-template-columns:44px 1fr auto; gap:.75rem; }
+  .svc-desc { display:none; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .ig-slide { flex: 0 0 calc(100% - 0px); aspect-ratio: 4/5; }
+  .film-cell { width: 180px; }
+}
+
+/* ── Location Modal ── */
+.loc-modal {
+  display: flex;
+  position: fixed; inset: 0; z-index: 500;
+  background: rgba(10,10,8,0.88);
+  backdrop-filter: blur(8px);
+  align-items: center; justify-content: center;
+}
+.loc-modal.hidden { display: none; }
+.loc-modal__inner {
+  background: var(--bg-off, #FAF9F6);
+  max-width: 680px; width: 90vw;
+  padding: 3rem 3rem 2.5rem;
+  text-align: center;
+  animation: fadeUp .4s ease forwards;
+}
+.loc-modal__logo { height: 80px; width: auto; margin-bottom: 1.5rem; }
+.loc-modal__eyebrow {
+  font-family: 'Jost', sans-serif;
+  font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold, #B8924A); display: block; margin-bottom: .5rem;
+}
+.loc-modal__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3rem); font-weight: 300;
+  color: var(--bg-dark, #0a0a08); line-height: 1.1; margin-bottom: .5rem;
+}
+.loc-modal__sub {
+  font-family: 'Jost', sans-serif; font-size: .85rem;
+  color: #666; margin-bottom: 2rem;
+}
+.loc-modal__cards {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.loc-option {
+  border: 1.5px solid #e0ddd8; padding: 1.5rem 1.25rem;
+  cursor: pointer; transition: all .2s; text-align: left;
+  position: relative; overflow: hidden;
+}
+.loc-option:hover { border-color: var(--gold, #B8924A); background: rgba(184,146,74,.04); }
+.loc-option__badge {
+  font-family: 'Jost', sans-serif; font-size: .65rem;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gold, #B8924A); display: block; margin-bottom: .75rem;
+}
+.loc-option__name {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.6rem;
+  font-weight: 600; line-height: 1.15; margin-bottom: .6rem;
+  color: var(--bg-dark, #0a0a08);
+}
+.loc-option__street {
+  font-family: 'Jost', sans-serif; font-size: .78rem;
+  color: #888; margin-bottom: .5rem;
+}
+.loc-option__hours {
+  font-family: 'Jost', sans-serif; font-size: .72rem;
+  color: #aaa; line-height: 1.6;
+}
+.loc-option__cta {
+  margin-top: 1rem;
+  font-family: 'Jost', sans-serif; font-size: .72rem;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gold, #B8924A); font-weight: 600;
+}
+.loc-modal__note {
+  font-family: 'Jost', sans-serif; font-size: .8rem; color: #999;
+}
+.loc-modal__note a {
+  color: var(--gold, #B8924A); cursor: pointer; text-decoration: underline;
+}
+/* ── Location Bar ── */
+.loc-bar {
+  display: none;
+  position: fixed; top: 70px; left: 0; right: 0; z-index: 888;
+  background: var(--bg-dark, #0a0a08);
+  padding: .45rem 2rem;
+  align-items: center; justify-content: space-between;
+  gap: 1rem;
+}
+.loc-bar.visible { display: flex; }
+.loc-bar__toggle { display: flex; gap: .5rem; }
+.loc-bar__btn {
+  font-family: 'Jost', sans-serif; font-size: .68rem;
+  letter-spacing: .12em; text-transform: uppercase;
+  background: transparent; border: 1px solid rgba(255,255,255,.2);
+  color: rgba(255,255,255,.5); padding: .25rem .75rem; cursor: pointer;
+  transition: all .2s;
+}
+.loc-bar__btn.active, .loc-bar__btn:hover {
+  border-color: var(--gold, #B8924A); color: var(--gold, #B8924A);
+}
+.loc-bar__change {
+  font-family: 'Jost', sans-serif; font-size: .68rem;
+  letter-spacing: .12em; text-transform: uppercase;
+  background: transparent; border: none; color: rgba(255,255,255,.4);
+  cursor: pointer; transition: color .2s;
+}
+.loc-bar__change:hover { color: var(--gold, #B8924A); }
+
+
+.social-hero { position:relative; height:100vh; min-height:600px; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+.social-hero__video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.social-hero__overlay { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(10,10,8,.3) 0%, rgba(10,10,8,.75) 100%); }
+.social-hero__content { position:relative; z-index:2; text-align:center; color:#fff; padding:0 6vw; max-width:900px; }
+.social-hero__eyebrow { font-family:'Jost',sans-serif; font-size:.7rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); display:block; margin-bottom:1.25rem; }
+.social-hero__title { font-family:'Cormorant Garamond',serif; font-size:clamp(3rem,9vw,7rem); font-weight:300; line-height:1; margin-bottom:1.5rem; }
+.social-hero__title em { color:var(--gold); font-style:italic; }
+.social-hero__sub { font-family:'Jost',sans-serif; font-size:.92rem; line-height:1.8; color:rgba(255,255,255,.75); max-width:600px; margin:0 auto; }
+.blo-section { padding:6rem 6vw; display:grid; grid-template-columns:1fr 1fr; gap:6rem; align-items:center; }
+.blo-video-wrap { position:relative; aspect-ratio:9/16; max-width:380px; overflow:hidden; background:#0a0a08; }
+.blo-video-wrap video { width:100%; height:100%; object-fit:cover; }
+.blo-video-wrap__play { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,.3); cursor:pointer; transition:background .2s; }
+.blo-video-wrap__play:hover { background:rgba(0,0,0,.15); }
+.blo-video-wrap__play svg { filter:drop-shadow(0 2px 8px rgba(0,0,0,.5)); }
+.blo-section__eyebrow { font-family:'Jost',sans-serif; font-size:.68rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:1.25rem; display:block; }
+.blo-section__title { font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,4vw,3.5rem); font-weight:300; color:#0a0a08; line-height:1.15; margin-bottom:2rem; }
+.blo-section__title em { color:var(--gold); font-style:italic; }
+.blo-section__text { font-family:'Jost',sans-serif; font-size:.9rem; line-height:1.85; color:#666; margin-bottom:1.25rem; }
+.ig-full-section { padding:5rem 6vw; background:#FAF9F6; }
+.ig-full-section__header { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:2.5rem; }
+.ig-full-section__title { font-family:'Cormorant Garamond',serif; font-size:2.5rem; font-weight:300; }
+.ig-full-section__handle { font-family:'Jost',sans-serif; font-size:.82rem; letter-spacing:.08em; color:#999; }
+.ig-full-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:.75rem; }
+.ig-full-cell { position:relative; overflow:hidden; aspect-ratio:1; cursor:pointer; background:#f0ede8; }
+.ig-full-cell img { width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+.ig-full-cell:hover img { transform:scale(1.06); }
+.ig-full-cell__badge { position:absolute; top:.6rem; right:.6rem; background:rgba(10,10,8,.7); color:#fff; font-family:'Jost',sans-serif; font-size:.6rem; letter-spacing:.1em; text-transform:uppercase; padding:.2rem .5rem; }
+.ig-full-cell__overlay { position:absolute; inset:0; background:rgba(10,10,8,.45); display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity .3s; }
+.ig-full-cell:hover .ig-full-cell__overlay { opacity:1; }
+.ig-full-cell__play { width:50px; height:50px; border-radius:50%; background:rgba(255,255,255,.9); display:flex; align-items:center; justify-content:center; }
+.social-mission { background:#0a0a08; padding:5rem 6vw; text-align:center; }
+.social-mission h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,4vw,3rem); font-weight:300; color:#fff; margin-bottom:1.5rem; }
+.social-mission h2 em { color:var(--gold); font-style:italic; }
+.social-mission p { font-family:'Jost',sans-serif; font-size:.9rem; line-height:1.85; color:rgba(255,255,255,.6); max-width:640px; margin:0 auto 2.5rem; }
+@media(max-width:900px){
+  .blo-section { grid-template-columns:1fr; gap:3rem; }
+  .blo-video-wrap { max-width:100%; aspect-ratio:16/9; }
+  .ig-full-grid { grid-template-columns:repeat(3,1fr); }
+}
+
+
+/* ── Logo visibility fix ── */
+.nav__logo img {
+  filter: invert(1) brightness(2) !important;
+  transition: filter .3s;
+}
+.nav.scrolled .nav__logo img {
+  filter: none;
+}
+</style>
+</head>
+<body>
+<!-- ── Location Modal ── -->
+<div class="loc-modal" id="locModal">
+  <div class="loc-modal__inner">
+    <img src="https://acquasalon.com/wp-content/uploads/2022/02/acquaLogo500x500.png" alt="Acqua" class="loc-modal__logo">
+    <span class="loc-modal__eyebrow">Welcome</span>
+    <h1 class="loc-modal__title">Choose Your Location</h1>
+    <p class="loc-modal__sub">Acqua Salon Co. &middot; Guelph, Ontario</p>
+    <div class="loc-modal__cards">
+      <div class="loc-option" data-pick="wyndham">
+        <span class="loc-option__badge">Original &middot; Est. 2003</span>
+        <div class="loc-option__name">Acqua<br>Wyndham</div>
+        <div class="loc-option__street">&#128205; Wyndham Street, Guelph</div>
+        <div class="loc-option__hours">Tue &amp; Fri 9am&ndash;6pm<br>Wed &amp; Thu 9am&ndash;8pm<br>Sat 8am&ndash;3pm</div>
+        <div class="loc-option__cta">Select This Location</div>
+      </div>
+      <div class="loc-option" data-pick="quebec">
+        <span class="loc-option__badge">Quebec Street &middot; Est. 2015</span>
+        <div class="loc-option__name">Acqua<br>Quebec</div>
+        <div class="loc-option__street">&#128205; Quebec Street, Guelph</div>
+        <div class="loc-option__hours">Tue &amp; Fri 9am&ndash;6pm<br>Wed &amp; Thu 9am&ndash;8pm<br>Sat 8am&ndash;3pm</div>
+        <div class="loc-option__cta">Select This Location</div>
+      </div>
+    </div>
+    <p class="loc-modal__note">Can&rsquo;t decide? <a id="locViewBoth">View both locations</a></p>
+  </div>
+</div>
+
+<!-- ── Location Bar ── -->
+<div class="loc-bar" id="locBar">
+  <div class="loc-bar__toggle">
+    <button class="loc-bar__btn" data-loc="wyndham">Wyndham</button>
+    <button class="loc-bar__btn" data-loc="quebec">Quebec St.</button>
+  </div>
+  <button class="loc-bar__change" id="locChange">&#8635; Change</button>
+</div>
+<nav class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo"><img src="https://acquasalon.com/wp-content/uploads/2022/02/acquaLogo500x500.png" alt="Acqua Salon Co."></a>
+    <ul class="nav__links">
+      <li class="nav__item"><a href="services.html" class="nav__link">Services</a>
+        <div class="nav__dropdown"><a href="services.html#haircuts">Haircuts</a><a href="services.html#blowout">Blowout &amp; Upstyle</a><a href="services.html#colour">Colour</a><a href="services.html#extensions">Extensions</a><a href="services.html#perms">Perms</a><a href="services.html#treatments">Hair &amp; Scalp Treatments</a></div>
+      </li>
+      <li class="nav__item"><a href="spa.html" class="nav__link ">Spa</a>
+        <div class="nav__dropdown"><a href="spa.html#facials">Facials</a><a href="spa.html#nails">Nails</a><a href="spa.html#waxing">Waxing</a><a href="spa.html#brows">Brows &amp; Lashes</a></div>
+      </li>
+      <li class="nav__item"><a href="bridal.html" class="nav__link ">Bridal</a></li>
+      <li class="nav__item"><a href="makeup.html" class="nav__link ">Makeup</a></li>
+      <li class="nav__item"><a href="team.html" class="nav__link ">Team Acqua</a>
+        <div class="nav__dropdown"><a href="team.html#wyndham">Acqua Wyndham</a><a href="team.html#quebec">Acqua Quebec</a></div>
+      </li>
+      <li class="nav__item"><a href="social.html" class="nav__link ">Social Projects</a></li>
+      <li class="nav__item"><a href="contact.html" class="nav__link ">Contact</a></li>
+      <li class="nav__item"><a href="https://acquasalon.com/appointments/" class="nav__link nav__link--cta" target="_blank">Book Now</a></li>
+    </ul>
+    <button class="nav__hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ── Social Hero — Real Video ── -->
+<section class="social-hero">
+  <video class="social-hero__video" autoplay muted loop playsinline poster="img_hero.jpg">
+    <source src="https://acquasalon.com/wp-content/uploads/2023/01/IMG_4063.mp4" type="video/mp4">
+  </video>
+  <div class="social-hero__overlay"></div>
+  <div class="social-hero__content">
+    <span class="social-hero__eyebrow">Social Projects</span>
+    <h1 class="social-hero__title">Where Art<br>Meets <em>Community</em></h1>
+    <p class="social-hero__sub">Acqua Salon Co. goes beyond the chair — partnering with local artists, musicians, and communities to create meaningful experiences that celebrate creativity.</p>
+  </div>
+</section>
+
+<!-- ── BLO Project ── -->
+<section class="blo-section fade-up">
+  <div class="blo-video-wrap" id="bloVideoWrap">
+    <video id="bloVideo" loop muted playsinline poster="ig_DXo79bLjp6j.jpg">
+      <source src="https://acquasalon.com/wp-content/uploads/2023/01/IMG_4063.mp4" type="video/mp4">
+    </video>
+    <div class="blo-video-wrap__play" id="bloPlay" onclick="
+      const v=document.getElementById('bloVideo');
+      const p=document.getElementById('bloPlay');
+      if(v.paused){v.muted=false;v.play();p.style.display='none';}
+    ">
+      <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+        <circle cx="26" cy="26" r="26" fill="white" fill-opacity="0.92"/>
+        <polygon points="21,17 39,26 21,35" fill="#0a0a08"/>
+      </svg>
+    </div>
+  </div>
+  <div>
+    <span class="blo-section__eyebrow">Featured Project</span>
+    <h2 class="blo-section__title">BLO &mdash;<br>Music Meets <em>Craft</em></h2>
+    <p class="blo-section__text">Acqua partnered with local Guelph musicians and the creative community to produce BLO — a multi-disciplinary social project that showcases the intersection of hair artistry, music, and visual storytelling.</p>
+    <p class="blo-section__text">The project reflects Acqua's commitment to Guelph's creative ecosystem: supporting local initiatives, championing education, and creating opportunities for others to grow and succeed.</p>
+    <a href="https://www.instagram.com/acquasalon.co/" class="btn btn--dark" target="_blank" style="margin-top:1rem;display:inline-flex;">Follow @acquasalon.co</a>
+  </div>
+</section>
+
+<!-- ── Instagram Feed ── -->
+<section class="ig-full-section fade-up">
+  <div class="ig-full-section__header">
+    <h2 class="ig-full-section__title">Our Latest Reels &amp; Posts</h2>
+    <span class="ig-full-section__handle">@acquasalon.co</span>
+  </div>
+  <div class="ig-full-grid">
+    <div class="ig-full-cell" onclick="window.open('https://www.instagram.com/reel/DXo79bLjp6j/','_blank')">
+      <img src="ig_DXo79bLjp6j.jpg" alt="Acqua Reel — BLOW editorial" loading="lazy">
+      <span class="ig-full-cell__badge">Reel</span>
+      <div class="ig-full-cell__overlay"><div class="ig-full-cell__play"><svg width="20" height="20" viewBox="0 0 20 20" fill="#0a0a08"><polygon points="5,3 17,10 5,17"/></svg></div></div>
+    </div>
+    <div class="ig-full-cell" onclick="window.open('https://www.instagram.com/reel/DXj2c1Kjhv5/','_blank')">
+      <img src="ig_DXj2c1Kjhv5.jpg" alt="Acqua Reel — Behind the scenes" loading="lazy">
+      <span class="ig-full-cell__badge">Reel</span>
+      <div class="ig-full-cell__overlay"><div class="ig-full-cell__play"><svg width="20" height="20" viewBox="0 0 20 20" fill="#0a0a08"><polygon points="5,3 17,10 5,17"/></svg></div></div>
+    </div>
+    <div class="ig-full-cell" onclick="window.open('https://www.instagram.com/reel/DXMsOQtDrdR/','_blank')">
+      <img src="ig_DXMsOQtDrdR.jpg" alt="Acqua Reel — Happy client" loading="lazy">
+      <span class="ig-full-cell__badge">Reel</span>
+      <div class="ig-full-cell__overlay"><div class="ig-full-cell__play"><svg width="20" height="20" viewBox="0 0 20 20" fill="#0a0a08"><polygon points="5,3 17,10 5,17"/></svg></div></div>
+    </div>
+    <div class="ig-full-cell" onclick="window.open('https://www.instagram.com/p/DW9cJZVjpIx/','_blank')">
+      <img src="ig_DW9cJZVjpIx.jpg" alt="Acqua Post — Hair portrait" loading="lazy">
+      <span class="ig-full-cell__badge">Post</span>
+      <div class="ig-full-cell__overlay"><div class="ig-full-cell__play"><svg width="20" height="20" viewBox="0 0 20 20" fill="#0a0a08"><path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z" fill="#0a0a08" stroke="none"/></svg></div></div>
+    </div>
+    <div class="ig-full-cell" onclick="window.open('https://www.instagram.com/reel/DW4XsTUjnh3/','_blank')">
+      <img src="ig_DW4XsTUjnh3.jpg" alt="Acqua Reel — 9K Giveaway winner" loading="lazy">
+      <span class="ig-full-cell__badge">Reel</span>
+      <div class="ig-full-cell__overlay"><div class="ig-full-cell__play"><svg width="20" height="20" viewBox="0 0 20 20" fill="#0a0a08"><polygon points="5,3 17,10 5,17"/></svg></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Mission ── -->
+<section class="social-mission fade-up">
+  <h2>Community is <em>Everything</em></h2>
+  <p>Acqua is more than a salon. We are a driving force in downtown Guelph — supporting local initiatives, championing education, and creating opportunities for our team and community to grow and succeed.</p>
+  <a href="https://www.instagram.com/acquasalon.co/" class="btn btn--gold" target="_blank">Follow Our Journey</a>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="https://acquasalon.com/wp-content/uploads/2022/02/acquaLogo500x500.png" alt="Acqua Salon Co.">
+        <p>Guelph&rsquo;s premier Aveda concept salon. Two downtown locations &mdash; Wyndham Street &amp; Quebec Street.</p>
+      </div>
+      <div class="footer__col"><h4>Hair Services</h4><ul>
+        <li><a href="services.html#haircuts">Haircuts</a></li><li><a href="services.html#colour">Colour</a></li>
+        <li><a href="services.html#extensions">Extensions</a></li><li><a href="services.html#perms">Perms</a></li>
+        <li><a href="services.html#treatments">Scalp Treatments</a></li>
+      </ul></div>
+      <div class="footer__col"><h4>Spa &amp; Beauty</h4><ul>
+        <li><a href="spa.html#facials">Facials</a></li><li><a href="spa.html#nails">Nails</a></li>
+        <li><a href="spa.html#waxing">Waxing</a></li><li><a href="spa.html#brows">Brows &amp; Lashes</a></li>
+        <li><a href="bridal.html">Bridal</a></li><li><a href="makeup.html">Makeup</a></li>
+      </ul></div>
+      <div class="footer__col"><h4>Connect</h4><ul>
+        <li><a href="contact.html">Contact &amp; Hours</a></li><li><a href="team.html">Meet the Team</a></li>
+        <li><a href="https://acquasalon.com/appointments/" target="_blank">Book Online</a></li>
+        <li><a href="https://www.instagram.com/acquasalon.co/" target="_blank">Instagram</a></li>
+        <li><a href="https://www.facebook.com/acquasalon/" target="_blank">Facebook</a></li>
+      </ul></div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2025 Acqua Salon Co. All rights reserved.</p>
+      <div class="footer__social">
+        <a href="https://www.instagram.com/acquasalon.co/" target="_blank" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+        <a href="https://www.facebook.com/acquasalon/" target="_blank" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+'use strict';
+document.documentElement.classList.add('js');
+
+
+
+
+/* ─ Location Logic ─ */
+const modal=document.getElementById('locModal'),bar=document.getElementById('locBar');
+const barBtns=bar.querySelectorAll('.loc-bar__btn');
+const KEY='acqua-location';
+function applyLoc(loc){
+  document.body.classList.add('loc-active'); bar.classList.add('visible');
+  barBtns.forEach(b=>b.classList.toggle('active',b.dataset.loc===loc));
+  document.querySelectorAll('[data-location]').forEach(el=>{
+    const s=el.dataset.location===loc; el.style.display=s?'':'none';
+    el.style.maxWidth=s?'700px':''; el.style.margin=s?'0 auto':'';
+  });
+  const t=document.getElementById('locSectionTitle'),s=document.getElementById('locSectionSub');
+  const n={wyndham:'Acqua Wyndham',quebec:'Acqua Quebec'};
+  const a={wyndham:'Wyndham Street, Guelph',quebec:'Quebec Street, Guelph'};
+  if(t)t.textContent=n[loc]||'Our Location'; if(s)s.textContent=a[loc]||'';
+  localStorage.setItem(KEY,loc);
+}
+function showBoth(){
+  document.body.classList.add('loc-active'); bar.classList.add('visible');
+  barBtns.forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('[data-location]').forEach(el=>{el.style.display='';el.style.maxWidth='';el.style.margin='';});
+  const t=document.getElementById('locSectionTitle'),s=document.getElementById('locSectionSub');
+  if(t)t.textContent='Two Guelph Locations'; if(s)s.textContent='Both salons are conveniently located in downtown Guelph.';
+}
+modal.querySelectorAll('.loc-option[data-pick]').forEach(c=>c.addEventListener('click',()=>{modal.classList.add('hidden');applyLoc(c.dataset.pick);}));
+const vb=document.getElementById('locViewBoth');
+if(vb)vb.addEventListener('click',()=>{modal.classList.add('hidden');showBoth();localStorage.setItem(KEY,'both');});
+barBtns.forEach(b=>b.addEventListener('click',()=>applyLoc(b.dataset.loc)));
+const cb=document.getElementById('locChange');
+if(cb)cb.addEventListener('click',()=>{localStorage.removeItem(KEY);bar.classList.remove('visible');document.body.classList.remove('loc-active');modal.classList.remove('hidden');document.querySelectorAll('[data-location]').forEach(el=>{el.style.display='';el.style.maxWidth='';el.style.margin='';});barBtns.forEach(b=>b.classList.remove('active'));});
+const sv=localStorage.getItem(KEY);
+if(sv&&sv!=='both'){modal.classList.add('hidden');applyLoc(sv);}
+else if(sv==='both'){modal.classList.add('hidden');showBoth();}
+else{modal.classList.add('hidden');}
+
+
+
+  const navEl=document.getElementById('nav');
+  window.addEventListener('scroll',()=>{navEl.classList.toggle('scrolled',window.scrollY>60);},{passive:true});
+  const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:.12});
+  document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+  const hb=document.querySelector('.nav__hamburger'),nl=document.querySelector('.nav__links');
+  if(hb)hb.addEventListener('click',()=>{hb.classList.toggle('open');nl.classList.toggle('open');});
+
+
+
+  // ── Logo: always white (nav is always dark) ──
+  (function(){
+    const logoImg = document.querySelector('.nav__logo img');
+    if(logoImg) logoImg.style.filter = 'brightness(0) invert(1)';
+  })();
+})();
+</script>
+</body>
+</html>
