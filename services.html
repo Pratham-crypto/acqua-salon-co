@@ -474,8 +474,8 @@
 .svc-chapter__sub { font-family:'Jost',sans-serif; font-size:.75rem; color:#999; margin-top:.25rem; letter-spacing:.05em; }
 .svc-chapter__arr { font-size:1.5rem; color:var(--gold); transition:transform .3s; }
 .svc-chapter.open .svc-chapter__arr { transform:rotate(45deg); }
-.svc-chapter__body { display:none; padding:0 6vw 3rem; }
-.svc-chapter.open .svc-chapter__body { display:block; }
+.svc-chapter__body { overflow:hidden; max-height:0; opacity:0; padding:0 6vw; transition:max-height .55s cubic-bezier(.4,0,.2,1), opacity .4s ease, padding .4s ease; }
+.svc-chapter.open .svc-chapter__body { max-height:700px; opacity:1; padding:0 6vw 3rem; }
 .svc-chapter__desc { font-family:'Jost',sans-serif; font-size:.9rem; line-height:1.8; color:#666; max-width:720px; margin-bottom:2rem; }
 .price-table { width:100%; border-collapse:collapse; }
 .price-table tr { border-bottom:1px solid rgba(0,0,0,.07); }
@@ -794,6 +794,31 @@ else{modal.classList.add('hidden');}
 
 
 
+
+  // ── Service chapters: auto-open on scroll ──
+  (function(){
+    const chapters = document.querySelectorAll('.svc-chapter');
+    if(!chapters.length) return;
+    const chapterObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          // Small delay so the fade-up animation plays first
+          setTimeout(() => {
+            entry.target.classList.add('open');
+          }, 200);
+          chapterObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.35 });
+    chapters.forEach(ch => chapterObs.observe(ch));
+    // Keep click toggle working too
+    chapters.forEach(ch => {
+      const hdr = ch.querySelector('.svc-chapter__header');
+      if(hdr) {
+        hdr.onclick = () => ch.classList.toggle('open');
+      }
+    });
+  })();
   // ── Logo: always white (nav is always dark) ──
   (function(){
     const logoImg = document.querySelector('.nav__logo img');
