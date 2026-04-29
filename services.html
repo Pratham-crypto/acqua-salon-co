@@ -558,6 +558,16 @@
     <button class="nav__hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
+<div class="nav__mobile" id="navMobile">
+  <a href="https://acquasalon.com/appointments/" target="_blank">Book Appointment</a>
+  <a href="services.html">Hair Services</a>
+  <a href="spa.html">Spa</a>
+  <a href="bridal.html">Bridal</a>
+  <a href="makeup.html">Makeup</a>
+  <a href="team.html">Team Acqua</a>
+  <a href="social.html">Social Projects</a>
+  <a href="contact.html">Contact</a>
+</div>
 
 <!-- ── Services Hero ── -->
 <section class="svc-hero">
@@ -779,8 +789,8 @@ else{modal.classList.add('hidden');}
   const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.12});
   document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
   // ── Mobile nav ──
-  const hb=document.querySelector('.nav__hamburger'),nl=document.querySelector('.nav__links');
-  if(hb)hb.addEventListener('click',()=>{hb.classList.toggle('open');nl.classList.toggle('open');});
+  const hb=document.querySelector('.nav__hamburger'),mob=document.getElementById('navMobile');
+  if(hb&&mob){hb.addEventListener('click',()=>{const o=hb.classList.toggle('open');mob.classList.toggle('open',o);document.body.style.overflow=o?'hidden':'';});mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{hb.classList.remove('open');mob.classList.remove('open');document.body.style.overflow='';}));}
 
 
 
